@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"time"
 
-	"brm/pkg/blocking"
-	"github.com/basakil/brm-config/pkg/config"
+	"github.com/collective-projects/brm-config/pkg/config"
+	"github.com/collective-projects/brm-poc-perf/pkg/blocking"
 )
 
 // Server represents the HTTP server

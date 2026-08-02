@@ -55,7 +55,7 @@ cleanup() {
     fi
     
     # Stop pidstat processes if still running
-    local pidstat_pids=$(pgrep -f "pidstat.*brm-server" || true)
+    local pidstat_pids=$(pgrep -f "pidstat.*brm-poc-perf" || true)
     if [ -n "$pidstat_pids" ]; then
         echo "Stopping pidstat processes..."
         echo "$pidstat_pids" | xargs kill 2>/dev/null || true
@@ -118,7 +118,7 @@ echo ""
 
 # Check if server is running, start if not
 SERVER_STARTED_BY_SCRIPT="false"
-if ! pgrep -f "brm-server" > /dev/null; then
+if ! pgrep -f "brm-poc-perf" > /dev/null; then
     echo "📋 Starting BRM Go server..."
     CPU_CORES="$CPU_CORES" GOMAXPROCS="$GOMAXPROCS" GOMEMLIMIT="$GOMEMLIMIT" \
         ./build/start-limited.sh > "logs/server-$TIMESTAMP.log" 2>&1 &
@@ -170,7 +170,7 @@ if [ -n "$MONITOR_PID" ] && kill -0 "$MONITOR_PID" 2>/dev/null; then
 fi
 
 # Stop any remaining pidstat processes
-pkill -f "pidstat.*brm-server" 2>/dev/null || true
+pkill -f "pidstat.*brm-poc-perf" 2>/dev/null || true
 
 echo ""
 if [ $TEST_CLIENT_EXIT_CODE -eq 0 ]; then

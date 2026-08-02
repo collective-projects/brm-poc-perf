@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"runtime"
 	"strconv"
-	"syscall"
 )
 
 var (
@@ -43,9 +42,11 @@ func GetCurrentGoroutineID() int64 {
 	return id
 }
 
-// GetCurrentThreadID returns the current OS thread ID
+// GetCurrentThreadID returns the current OS thread ID.
+// Only implemented on Linux (syscall.Gettid isn't available on other GOOS values,
+// and taskset/pidstat-based perf testing targets Linux anyway); returns 0 elsewhere.
 func GetCurrentThreadID() int64 {
-	return int64(syscall.Gettid())
+	return getPlatformThreadID()
 }
 
 // GetCurrentFunctionName returns the name of the function that called this function

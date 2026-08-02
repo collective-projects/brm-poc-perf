@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/basakil/brm-config/pkg/config"
+	"github.com/collective-projects/brm-config/pkg/config"
 )
 
 // OperationType represents the type of blocking operation

@@ -1,6 +1,6 @@
 #!/bin/bash
-# Performance Monitoring Script for BRM Go Server
-# This script uses pidstat to monitor the Go process running the BRM server
+# Performance Monitoring Script for BRM POC Perf Server
+# This script uses pidstat to monitor the Go process running the BRM POC Perf server
 
 set -e
 
@@ -9,20 +9,20 @@ INTERVAL=${INTERVAL:-1}
 DURATION=${DURATION:-60}
 OUTPUT_FILE=${OUTPUT_FILE:-"logs/pidstat-$(date +%Y%m%d-%H%M%S).log"}
 
-# Function to find the BRM Go server process
+# Function to find the BRM POC Perf server process
 find_server_pid() {
-    # Look for the specific Go process running brm-server
-    local pids=$(pgrep -f "brm-server" | grep -v grep)
-    
+    # Look for the specific Go process running brm-poc-perf
+    local pids=$(pgrep -f "brm-poc-perf" | grep -v grep)
+
     if [ -z "$pids" ]; then
-        echo "Error: No BRM Go server process found. Make sure the server is running." >&2
+        echo "Error: No BRM POC Perf server process found. Make sure the server is running." >&2
         echo "Start the server with: ./build/start-limited.sh > logs/server.log 2>&1 &" >&2
         exit 1
     fi
-    
+
     # If multiple PIDs found, use the first one
     local pid=$(echo "$pids" | head -1)
-    echo "Found BRM Go server process: PID $pid" >&2
+    echo "Found BRM POC Perf server process: PID $pid" >&2
     echo "$pid"
 }
 
@@ -30,7 +30,7 @@ find_server_pid() {
 show_usage() {
     echo "Usage: $0 [OPTIONS]"
     echo ""
-    echo "Monitor BRM Go server performance using pidstat"
+    echo "Monitor BRM POC Perf server performance using pidstat"
     echo ""
     echo "Options:"
     echo "  -i, --interval SECONDS    Sampling interval in seconds (default: 1)"

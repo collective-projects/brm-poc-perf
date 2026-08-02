@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"brm/pkg/models"
+	"github.com/collective-projects/brm-poc-perf/pkg/models"
 )
 
 var (

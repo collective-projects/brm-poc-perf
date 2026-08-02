@@ -11,9 +11,9 @@ import (
 	"syscall"
 	"time"
 
-	"brm/internal/server"
-	"github.com/basakil/brm-config/pkg/config"
-	"brm/utils"
+	"github.com/collective-projects/brm-config/pkg/config"
+	"github.com/collective-projects/brm-poc-perf/internal/server"
+	"github.com/collective-projects/brm-poc-perf/utils"
 )
 
 func main() {

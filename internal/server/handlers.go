@@ -7,7 +7,7 @@ import (
 	"runtime"
 	"strconv"
 
-	"brm/utils"
+	"github.com/collective-projects/brm-poc-perf/utils"
 )
 
 // statusHandler shows runtime information
@@ -15,7 +15,7 @@ func (s *Server) statusHandler(w http.ResponseWriter, r *http.Request) {
 	var m runtime.MemStats
 	runtime.ReadMemStats(&m)
 
-	fmt.Fprintf(w, "S3 Server Status\n")
+	fmt.Fprintf(w, "BRM POC Perf Server Status\n")
 	fmt.Fprintf(w, "================\n")
 	fmt.Fprintf(w, "Goroutines: %d\n", runtime.NumGoroutine())
 	fmt.Fprintf(w, "OS Threads: %d\n", runtime.NumCPU())

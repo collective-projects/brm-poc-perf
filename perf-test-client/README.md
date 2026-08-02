@@ -98,7 +98,7 @@ python3 perf-test-client/load-test.py \
 ### Process Management
 
 **Java:** Look for `java.*brm-apiserver.*jar` process
-**Go:** Look for `brm-server` process
+**Go:** Look for `brm-poc-perf` process
 
 ### Startup Time
 
